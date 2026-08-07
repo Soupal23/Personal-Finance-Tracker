@@ -43,7 +43,7 @@ function App(){
     value: categoryTotals[cat]
   }));
 
-const COLORS = ['#6366f1', '#f43f5e', '#ec4899', '#cbd5e1', '#14b8a6'];
+const COLORS = ['#a9781f', '#1f6b47', '#a13d2c', '#62705f', '#c7cdb7'];
 
   //5.Interaction Methods
 
@@ -75,6 +75,8 @@ const COLORS = ['#6366f1', '#f43f5e', '#ec4899', '#cbd5e1', '#14b8a6'];
     setTransactions(transactions.filter(t => t.id !== id));
   }
 
+  const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
   //6.Presentation Interface (JSX Renger)
   return(
     
@@ -82,21 +84,26 @@ const COLORS = ['#6366f1', '#f43f5e', '#ec4899', '#cbd5e1', '#14b8a6'];
 
       {/* Header banner */}
       <header className="header-banner">
-        <h1>FinTrack</h1>
+        <div>
+          <h1>FinTrack</h1>
+          <span className="ledger-subtitle">Personal Ledger</span>
+        </div>
+        <span className="ledger-date">{today}</span>
       </header>
       
       {/* Top Math Summary Cards */}
       <section className="summary-section">
-        <div className="card">
+        <div className="card card--balance">
+          <span className="balance-stamp">Bal. C/F</span>
           <p>Net Balance</p>
           <h2>₹{balance.toFixed(2)}</h2>
         </div>
         <div className="card">
-          <p>Total Income</p>
+          <p>Credits (Income)</p>
           <h2 className="text-income">+₹{income.toFixed(2)}</h2>
         </div>
         <div className="card">
-          <p>Total Expenses</p>
+          <p>Debits (Expenses)</p>
           <h2 className="text-expense">-₹{expenses.toFixed(2)}</h2>
         </div>
       </section>
